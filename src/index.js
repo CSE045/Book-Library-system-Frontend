@@ -1,17 +1,64 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import App from "./App";
+import reportWebVitals from "./reportWebVitals";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+import Home from "./Pages/Home";
+import AddBookForm from "./Pages/AddBookForm";
+import BookDetails from "./Pages/BookDetails";
+import ViewBook from "./Pages/ViewBook";
+import About from "./Pages/About";
+import ContactUs from "./Pages/ContactUs";
+import AdminDashboard from "./Pages/AdminDashboard";
+
+const routeVariables = createBrowserRouter([
+  {
+    path: "/",
+    element: <App />,
+    children: [
+      {
+        path: "/",
+        element: <Home />,
+      },
+      {
+        path: "/AddBookForm",
+        element: <AddBookForm />,
+      },
+      {
+        path: "/ViewBook",
+        element: <ViewBook />,
+      },
+      {
+        path: "/BookDetails/:BookId",
+        element: <BookDetails />,
+      },
+      {
+        path: "*",
+        element: <h1>Page not found</h1>,
+      },
+      {
+        path: "/About",
+        element: <About />,
+      },
+      {
+        path: "/ContactUs",
+        element: <ContactUs />,
+      },
+      {
+        path: "/AdminDashboard",
+        element: <AdminDashboard />,
+      },
+    ],
+  },
+]);
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <App />
+    <RouterProvider router={routeVariables} />
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
